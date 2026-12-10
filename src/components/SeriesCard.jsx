@@ -1,13 +1,8 @@
 import { useState } from "react";
 import SeasonList from "./SeasonList.jsx";
 
-function SeriesCard({ title, genre, startYear, creator, ended, nextYear, seasons }) {
-  const [saved, setSaved] = useState(false);
+function SeriesCard({ title, genre, startYear, creator, ended, nextYear, seasons, saved, onToggleSave }) {
   const [showEpisodes, setShowEpisodes] = useState(false);
-
-  function toggleSaved() {
-    setSaved(!saved);
-  }
 
   function toggleEpisodes() {
     setShowEpisodes(!showEpisodes);
@@ -31,7 +26,7 @@ function SeriesCard({ title, genre, startYear, creator, ended, nextYear, seasons
       </p>
       {nextYear && <p className="series-card__next">עונה חדשה ב־{nextYear}</p>}
       <div className="series-card__actions">
-        <button className="btn" onClick={toggleSaved}>
+        <button className="btn" onClick={onToggleSave}>
           {saved ? "★ שמורה" : "☆ לשמור"}
         </button>
         <button className="btn" onClick={toggleEpisodes}>
