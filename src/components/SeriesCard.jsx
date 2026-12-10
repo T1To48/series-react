@@ -1,6 +1,20 @@
+import { useState } from "react";
+import SeasonList from "./SeasonList.jsx";
+
 function SeriesCard({ title, genre, startYear, creator, ended, nextYear, seasons }) {
+  const [saved, setSaved] = useState(false);
+  const [showEpisodes, setShowEpisodes] = useState(false);
+
+  function toggleSaved() {
+    setSaved(!saved);
+  }
+
+  function toggleEpisodes() {
+    setShowEpisodes(!showEpisodes);
+  }
+
   return (
-    <article className="series-card">
+    <article className={saved ? "series-card series-card--saved" : "series-card"}>
       <div className="series-card__top">
         <h2 className="series-card__title">{title}</h2>
         {ended ? (
@@ -16,6 +30,15 @@ function SeriesCard({ title, genre, startYear, creator, ended, nextYear, seasons
         {seasons.length > 0 ? `${seasons.length} עונות` : "עוד אין עונות"}
       </p>
       {nextYear && <p className="series-card__next">עונה חדשה ב־{nextYear}</p>}
+      <div className="series-card__actions">
+        <button className="btn" onClick={toggleSaved}>
+          {saved ? "★ שמורה" : "☆ לשמור"}
+        </button>
+        <button className="btn" onClick={toggleEpisodes}>
+          {showEpisodes ? "הסתר פרקים" : "הצג פרקים"}
+        </button>
+      </div>
+      {showEpisodes && <SeasonList seasons={seasons} />}
     </article>
   );
 }
